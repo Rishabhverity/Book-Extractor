@@ -1,0 +1,23 @@
+# secrets
+.env
+backend/.env
+frontend/.env
+
+# books / PDFs
+*.pdf
+book*.pdf
+
+# generated summaries
+*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# frontend
+node_modules/
+
+# mac
+.DS_Store
