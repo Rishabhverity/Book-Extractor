@@ -15,19 +15,23 @@ The project has a React frontend for uploading PDFs and viewing results, a FastA
 - Display generated chapter summaries in the frontend
 
 ## Tech Stack
-- Frontend
+### Frontend
+```
 - React
 - Vite
 - JavaScript
 - CSS
+```
   
-## Backend
+### Backend
+```
 - FastAPI
 - Python
 - PyMuPDF
 - Requests
 - Ollama
 - Llama 3.2 3B
+```
 
 ## Project Structure
 
