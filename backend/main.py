@@ -2,7 +2,8 @@ from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 import shutil
 import os
-from chapter_llama import summarize_book_chapter_wise
+#from chapter_llama import summarize_book_chapter_wise
+from llama_chapter import summarize_book_chapter_wise
 
 app = FastAPI()
 

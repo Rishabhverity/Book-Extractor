@@ -1,0 +1,53 @@
+# Explanation of `llama_chapter.py`
+
+This file contains the parallelised version of the chapter-wise PDF summarisation code. It is designed to improve efficiency and reduce the total time taken to generate summaries.
+
+For large chapters, the code divides the chapter text into smaller chunks. These chunks are then summarised in parallel using `ThreadPoolExecutor`. The `max_workers` value is set to `3`, meaning that up to three Llama requests can run at the same time. This helps improve performance while avoiding excessive load on the laptop.
+
+## Function Explanations
+
+### 1. `ask_llama(prompt, num_predict=650)`
+
+This function sends a prompt to the local Llama model running through Ollama. It requests the model to return a JSON response. It also uses settings such as `temperature = 0` to produce more consistent and predictable outputs.
+
+### 2. `safe_json_parse(text)`
+
+This function safely converts the model’s response into JSON format. If the model returns extra text before or after the JSON response, the function attempts to extract only the JSON object from the output.
+
+### 3. `clean_text(text)`
+
+This function cleans the extracted PDF text. It removes empty lines, repeated headers or footers, and page number patterns to make the text easier for the model to process.
+
+### 4. `get_chapters_from_embedded_toc(doc)`
+
+This function uses the embedded table of contents present in the PDF to extract chapter information. It returns the chapter names along with their starting and ending page numbers.
+
+### 5. `extract_pages(doc, start_page, end_page)`
+
+This function extracts text from all pages that belong to a particular chapter. It also adds page markers, which make the extracted text easier to track and debug.
+
+### 6. `chunk_text(text, max_chars=10000)`
+
+This function divides long text into smaller chunks. Although the default maximum chunk size is `10,000` characters, the main code currently calls it with `18,000` characters. This reduces the number of chunks and therefore lowers the number of model requests required.
+
+### 7. `summarize_chapter_chunk(chapter_title, chunk, chunk_number, total_chunks)`
+
+This function sends an individual chunk of a chapter to Llama for summarisation. It asks the model to return a focused summary of around four to five sentences for that specific chunk.
+
+### 8. `create_final_chapter_summary(chapter_title, chunk_summaries)`
+
+This function is defined in the code and is intended to combine multiple chunk summaries into one final chapter summary with key points. However, in the current version of the code, the call to this function is inside a triple-quoted block, meaning it is commented out and not actually being used.
+
+As a result, large chapters currently return the joined chunk summaries, while the `key_points` list remains empty.
+
+### 9. `summarize_chapter(doc, chapter)`
+
+This function handles the summarisation process for each chapter. If a chapter contains fewer than `18,000` characters, it is summarised directly in one model request. If the chapter is larger than `18,000` characters, it is divided into chunks and summarised chunk by chunk.
+
+### 10. `summarize_chapter_direct(chapter_title, chapter_text)`
+
+This function summarises smaller chapters directly in a single Llama request. It asks the model to return both a chapter summary and key points in JSON format.
+
+### 11. `summarize_book_chapter_wise(pdf_path)`
+
+This is the main function that controls the full summarisation process. It opens the PDF, detects chapters using the embedded table of contents, skips unnecessary sections, summarises each chapter, and saves the final results into a file called `chapter_wise_summary.json`.

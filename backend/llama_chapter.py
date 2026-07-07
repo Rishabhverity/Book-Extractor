@@ -226,7 +226,7 @@ def summarize_chapter(doc, chapter):
 
         print("Direct summary failed. Falling back to chunks.")
     else:
-        print("xhapter too large, falling back on chunks")
+        print("chapter too large, falling back on chunks")
 
     chunks = chunk_text(chapter_text, max_chars=18000) #changed from 10 to 18 for less chunks
 
@@ -237,8 +237,6 @@ def summarize_chapter(doc, chapter):
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         
-    
-
       for index, chunk in enumerate(chunks, start=1):
         print(f"Summarizing chunk {index} of {len(chunks)} for chapter: {title}")
 
